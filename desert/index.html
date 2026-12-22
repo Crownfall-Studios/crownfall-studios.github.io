@@ -439,7 +439,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
       '}'
     ].join('\n')
   };
-  var reflecting = false, viewMoved = true, lastView = new THREE.Matrix4();
+  // In Fast, at most one reflection (the gold lake or a mirror) is redrawn per frame, in turn, so they never all land
+  // in the same frame and make it hitch; each still redraws about every 400 ms
+  var reflecting = false, viewMoved = true, lastView = new THREE.Matrix4(), frameNo = 0, reflFrame = -1;
   function oneDeep(r, w, h){
     var draw = r.onBeforeRender, last = -1e9, rt = r.getRenderTarget(), inside = r.material.uniforms && r.material.uniforms.uInside;
     var v = new THREE.Vector3(), buf = new THREE.Vector2(), proj = new THREE.Matrix4(), crop = new THREE.Matrix4();
@@ -448,8 +450,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
       if (inside) inside.value = reflecting ? 1 : 0;
       if (reflecting) return;
       var now = performance.now();
-      if (FAST ? now - last < 400 : (!viewMoved && now - last < 66)) return;
-      last = now;
+      if (FAST ? (now - last < 400 || reflFrame === frameNo) : (!viewMoved && now - last < 66)) return;
+      last = now; reflFrame = frameNo;
       if (!w){ reflecting = true; try { draw.call(this, a, b, c); } finally { reflecting = false; } return; }
       var x0 = 1, x1 = -1, y0 = 1, y1 = -1, behind = false;
       for (var i=0; i<4; i++){
@@ -2121,6 +2123,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     camera.rotateY(camTurn.pan); camera.rotateX(camTurn.tilt); camera.rotateZ(camTurn.roll);
     visitorTick(dt); waxTick(t); floatTick(t); portalTick(t); soft.tick(t, dt);
     camera.updateMatrixWorld(); viewMoved = !lastView.equals(camera.matrixWorld); lastView.copy(camera.matrixWorld);
+    frameNo++;
     renderer.render(scene, camera);
     placeBubble();
     requestAnimationFrame(tick);
