@@ -1444,11 +1444,12 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   });
   // The loading screen covers the scene until the Visitor, the wordmark and every model and texture are in place,
   // then waits two drawn frames so nothing is seen half-built; it gives up waiting after 20 s
+  var introInstant = true;   // views are set at once, without camera sweeps, while the loading screen is up
   (function(){
     var el = document.getElementById('loading'), bar = el.querySelector('.bar i'), M = THREE.DefaultLoadingManager;
     var idle = new Promise(function(done){ M.onLoad = done; });
     M.onProgress = function(u, n, total){ bar.style.width = Math.round(100 * n / Math.max(total, 1)) + '%'; };
-    var hide = function(){ bar.style.width = '100%';
+    var hide = function(){ bar.style.width = '100%'; route(); introInstant = false;
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('gone'); setTimeout(function(){ el.remove(); }, 900); }); }); };
     Promise.race([Promise.all([visitorReady, wordmarkReady, idle]), new Promise(function(r){ setTimeout(r, 20000); })]).then(hide);
   })();
@@ -2064,8 +2065,16 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     if (!V[name]) name = "studio";
     var d = reduce ? 0 : 2.1;
     drawerOpen(name === "product-a"); projOpen(name === "product-a");
-    gsap.to(mode, {k:(name==="studio"||name==="contact") ? 1 : 0, duration:d, ease:"power2.inOut", onUpdate:applyMode});
-    camTo(name, d);
+    if (introInstant){
+      // Behind the loading screen the first view is set at once: no sweep from the arena, no crown sliding in
+      var v = V[name] || V.studio, zf = innerWidth/innerHeight < 1 ? (name === "studio" ? 2.6 : name === "product-a" ? 1.8 : 1.5) : 1;
+      gsap.killTweensOf([mode, camera.position, look]);
+      mode.k = (name==="studio"||name==="contact") ? 1 : 0; applyMode();
+      camera.position.set(v.c[0], v.c[1], v.c[2]*zf); look.set(v.l[0], v.l[1], v.l[2]);
+    } else {
+      gsap.to(mode, {k:(name==="studio"||name==="contact") ? 1 : 0, duration:d, ease:"power2.inOut", onUpdate:applyMode});
+      camTo(name, d);
+    }
     document.querySelectorAll("section").forEach(function(s){ s.classList.toggle("on", s.dataset.v === name); });
     var top = name.indexOf("product-")===0 ? "products" : name;
     document.querySelectorAll(".links a").forEach(function(a){ a.classList.toggle("on", a.dataset.v === top); });
