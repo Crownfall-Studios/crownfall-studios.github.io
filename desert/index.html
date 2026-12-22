@@ -121,9 +121,16 @@ canvas{touch-action:none}
 .chat form button{background:none;border:0;border-bottom:1px solid transparent;color:#6e4c12;font:500 15px "Newsreader",Georgia,serif;padding:4px 2px;cursor:pointer}
 .chat form button:hover{border-bottom-color:currentColor}
 .chat button:focus-visible,.chat input:focus-visible{outline:2px solid #7a5512;outline-offset:2px}
+#loading{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s ease}
+#loading.gone{opacity:0;pointer-events:none}
+#loading .mark{font:900 clamp(34px,7vw,64px)/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;color:var(--ember)}
+#loading .what{color:var(--mute);font-size:17px}
+#loading .bar{width:min(260px,60vw);height:3px;background:var(--line);overflow:hidden}
+#loading .bar i{display:block;height:100%;width:0;background:var(--ember);transition:width .3s ease}
 </style>
 </head>
 <body>
+<div id="loading" role="status" aria-live="polite"><div class="mark">Crownfall Studios</div><div class="what">Loading the desert&hellip;</div><div class="bar"><i></i></div></div>
 <nav>
   <a class="home" href="../">&larr; Crownfall Studios</a>
 
@@ -704,7 +711,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     vis.prev.copy(camera.position);
     visitor.visible = true; done();
   }, undefined, fail); }); }
-  loadVisitor().catch(function(){});
+  var visitorReady = loadVisitor().catch(function(){});
   var vis = {prev: new THREE.Vector3(), dir: new THREE.Vector3(), phase: 0, swing: 0, scripted: false, time: 0}, ALIEN_LEG = .62;
   function visitorPose(phase, swing, tilt, t, g, act, sway){
     var l = Math.sin(phase) * swing, a = Math.sin(phase) * Math.min(.7, swing * 1.25), c = Math.cos(phase);
@@ -1435,6 +1442,16 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   var wordmarkReady = new Promise(function(done){
     new FontLoader().load('fonts/wordmark.json', function(f){ buildWordmark(f); done(); }, undefined, function(){ done(); });
   });
+  // The loading screen covers the scene until the Visitor, the wordmark and every model and texture are in place,
+  // then waits two drawn frames so nothing is seen half-built; it gives up waiting after 20 s
+  (function(){
+    var el = document.getElementById('loading'), bar = el.querySelector('.bar i'), M = THREE.DefaultLoadingManager;
+    var idle = new Promise(function(done){ M.onLoad = done; });
+    M.onProgress = function(u, n, total){ bar.style.width = Math.round(100 * n / Math.max(total, 1)) + '%'; };
+    var hide = function(){ bar.style.width = '100%';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('gone'); setTimeout(function(){ el.remove(); }, 900); }); }); };
+    Promise.race([Promise.all([visitorReady, wordmarkReady, idle]), new Promise(function(r){ setTimeout(r, 20000); })]).then(hide);
+  })();
 
   var cD = {top:new THREE.Color(0x06080d), bot:new THREE.Color(0x0b0f16), fog:new THREE.Color(0x06080d), amb:new THREE.Color(0x6f86a8)};
   var cL = {top:new THREE.Color(0x1d6f74), bot:new THREE.Color(0xf0dfb4), fog:new THREE.Color(0xe9d8ae), amb:new THREE.Color(0xffe6c4), fade:.55};
