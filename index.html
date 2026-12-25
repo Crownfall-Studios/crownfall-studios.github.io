@@ -4,27 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crownfall Studios</title>
-<meta name="description" content="Crownfall Studios is an indie game studio. Our current game is Fortune Frenzy. Our coming film is The Only One.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<meta name="description" content="Crownfall Studios is an indie game studio. Walk our desert in your browser, meet our game Fortune Frenzy, and watch the trailer for our coming film, The Only One.">
+<link rel="canonical" href="https://crownfallinteractive.com/">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crownfall Studios">
+<meta property="og:url" content="https://crownfallinteractive.com/">
+<meta property="og:title" content="Crownfall Studios">
+<meta property="og:description" content="An indie game studio. Walk the desert in your browser, meet Fortune Frenzy, and watch the trailer for The Only One.">
+<meta property="og:image" content="https://crownfallinteractive.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Crownfall Studios desert: a golden wordmark, a plaster head, two gilded mirrors and a glowing portal over a lake of gold.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crownfall Studios">
+<meta name="twitter:description" content="An indie game studio. Walk the desert in your browser, meet Fortune Frenzy, and watch the trailer for The Only One.">
+<meta name="twitter:image" content="https://crownfallinteractive.com/assets/og-image.jpg">
+<link rel="preload" href="/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Crownfall Studios","url":"https://crownfallinteractive.com/","logo":"https://crownfallinteractive.com/apple-touch-icon.png",
+ "sameAs":["https://www.instagram.com/crownfall_studios_official/","https://www.youtube.com/@crownfall_studios_official"]}
+</script>
 <style>
 :root{--bg:#06080d;--ink:#ece7dc;--mute:#9a9a96;--ember:#d6ac55;--violet:#8a5cf0;--line:rgba(236,231,220,.18);color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:48px 16px;color:var(--ink);text-align:center;
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:56px;padding:48px 16px 40px;color:var(--ink);text-align:center;
   font:400 19px/1.5 "Newsreader",Georgia,serif;background:radial-gradient(ellipse at 50% 0,rgba(138,92,240,.2),transparent 60%),var(--bg)}
+img{max-width:100%;height:auto}
 h1{margin:0;font:900 clamp(52px,13vw,104px)/.95 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:var(--ember)}
 header p{margin:14px 0 0;color:var(--mute)}
-main{width:100%;max-width:520px;display:grid;gap:40px}
-.logo{display:block;width:min(300px,76%);height:auto;margin:0 auto 12px}
+main{width:100%;max-width:560px;display:grid;gap:64px}
 h2{margin:0;font:700 15px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 section p{margin:10px 0 0}
-ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:17px;overflow-wrap:anywhere}
-a:hover,a:focus-visible{border-color:var(--ember);color:var(--ember)}
-a:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-.film{margin:4px 0 0;font:900 clamp(40px,10vw,64px)/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+a{color:var(--ink)}
+ul a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:17px;overflow-wrap:anywhere}
+ul a:hover,ul a:focus-visible{border-color:var(--ember);color:var(--ember)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+ul a.main{background:var(--ember);border-color:var(--ember);color:#1a1206;font-weight:500}
+ul a.main:hover,ul a.main:focus-visible{background:#ecc775;color:#1a1206}
+
 .soon{color:var(--ember)}
+
+/* the desert: the first thing you see */
+.hero{display:block;position:relative;width:100%;max-width:960px;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);
+  box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(214,172,85,.08)}
+.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .8s ease}
+.hero:hover img,.hero:focus-visible img{transform:scale(1.03)}
+.hero .over{position:absolute;inset:auto 0 0 0;padding:64px 20px 22px;background:linear-gradient(transparent,rgba(6,8,13,.88) 62%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero .go{display:inline-block;padding:11px 24px;border-radius:999px;background:var(--ember);color:#1a1206;font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hero:hover .go,.hero:focus-visible .go{background:#ecc775}
+.hero .what{font-size:17px;color:var(--ink);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+
+/* the game */
+.logo{display:block;width:min(320px,80%);margin:0 auto 14px}
+.pitch{font-size:21px;max-width:30em;margin-left:auto;margin-right:auto}
+.guest{display:block;width:min(180px,46%);margin:22px auto 0;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+
+/* the film: the trailer loads from YouTube only when asked */
+.trailer{position:relative;width:100%;aspect-ratio:16/9;margin:20px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.trailer button{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(138,92,240,.28),transparent 65%),linear-gradient(#0b0d14,#05060a)}
+.trailer .t{font:900 clamp(34px,9vw,56px)/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.trailer .play{display:flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1px solid var(--ember);color:var(--ember);font-size:17px}
+.trailer .play svg{width:14px;height:14px;fill:currentColor}
+.trailer button:hover .play,.trailer button:focus-visible .play{background:var(--ember);color:#1a1206}
+.trailer button:focus-visible{outline:2px solid var(--ember);outline-offset:-4px}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
 footer{color:var(--mute);font-size:15px}
+@media (max-width:600px){
+  .hero img{aspect-ratio:4/3;object-position:50% 40%}
+  .hero .over{padding:40px 12px 14px;gap:6px}
+  .hero .go{font-size:20px;padding:10px 20px}
+  .hero .what{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.hero img{transition:none}.hero:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -32,35 +92,65 @@ footer{color:var(--mute);font-size:15px}
   <h1>Crownfall Studios</h1>
   <p>An indie game studio.</p>
 </header>
+
+<a class="hero" href="/desert/">
+  <img src="/assets/desert-960.webp" srcset="/assets/desert-960.webp 960w, /assets/desert-1920.webp 1920w" sizes="(max-width: 992px) 100vw, 960px"
+       width="1920" height="1080" alt="The Crownfall desert: a golden wordmark, a plaster head, two gilded mirrors and a glowing portal over a lake of gold." fetchpriority="high">
+  <span class="over">
+    <span class="go">Walk the desert</span>
+    <span class="what">Step into our world, right in your browser.</span>
+  </span>
+</a>
+
 <main>
   <section aria-labelledby="game">
-    <img class="logo" src="fortune-frenzy-logo.png" width="1160" height="670" alt="">
     <h2 id="game">Our current game</h2>
-    <p>Fortune Frenzy</p>
+    <img class="logo" src="/assets/fortune-frenzy-logo.webp" width="640" height="363" alt="Fortune Frenzy">
+    <p class="pitch">Build a home of your own, go fishing, and wander five strange Places, at your own pace. Nothing here expires.</p>
+    <img class="guest" src="/assets/bat-bellhop.webp" width="560" height="483" alt="The Bat Bellhop, one of the characters of Fortune Frenzy, flying with a golden room key." loading="lazy">
     <ul>
-      <li><a href="https://www.instagram.com/fortune_frenzy_official/">Instagram</a></li>
+      <li><a class="main" href="https://www.instagram.com/fortune_frenzy_official/">Follow for launch news</a></li>
       <li><a href="https://www.youtube.com/@fortune-frenzy-official">YouTube</a></li>
       <li><a href="https://www.facebook.com/1482873774899475">Facebook</a></li>
     </ul>
   </section>
+
   <section aria-labelledby="film">
     <h2 id="film">Our coming film</h2>
-    <p class="film">The Only One</p>
+    <div class="trailer" id="trailer">
+      <button type="button" aria-label="Play the trailer for The Only One">
+        <span class="t">The Only One</span>
+        <span class="play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch the trailer</span>
+      </button>
+    </div>
     <p class="soon">Coming soon · #TheOnlyOneMovie</p>
+    <p class="note">The trailer plays from YouTube.</p>
     <ul>
       <li><a href="https://www.youtube.com/@the-only-one-the-movie/shorts">YouTube</a></li>
       <li><a href="https://www.youtube.com/shorts/DeF-ewaANdc">What did the head dream of?</a></li>
     </ul>
   </section>
+
   <section aria-labelledby="studio">
     <h2 id="studio">Follow the studio</h2>
     <ul>
       <li><a href="https://www.instagram.com/crownfall_studios_official/">Instagram</a></li>
       <li><a href="https://www.youtube.com/@crownfall_studios_official/shorts">YouTube</a></li>
-      <li><a href="/desert/">Walk the desert</a></li>
     </ul>
   </section>
 </main>
-<footer>© Crownfall Studios</footer>
+
+<footer>© 2026 Crownfall Studios</footer>
+
+<script>
+document.querySelector('#trailer button').addEventListener('click', function () {
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/y3YPcLT0E7g?autoplay=1&rel=0';
+  f.title = 'The Only One: trailer';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  this.replaceWith(f);
+});
+</script>
 </body>
 </html>
